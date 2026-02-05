@@ -8,20 +8,59 @@ import Education from "../pages/Education";
 import Health from "../pages/Health";
 import Governance from "../pages/Governance";
 
+import ProtectedRoute from "./ProtectedRoute";
+
 export default function AppRoutes() {
+
+  const isLoggedIn = localStorage.getItem("currentUser");
+
   return (
     <Routes>
 
-      <Route path="/" element={<Navigate to="/dashboard" />} />
+      {/* ROOT ROUTE */}
+      <Route
+        path="/"
+        element={
+          isLoggedIn
+            ? <Navigate to="/dashboard" />
+            : <Navigate to="/login" />
+        }
+      />
 
+      {/* AUTH PAGES */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/food" element={<Food />} />
-      <Route path="/education" element={<Education />} />
-      <Route path="/health" element={<Health />} />
-      <Route path="/governance" element={<Governance />} />
+      {/* PROTECTED PAGES */}
+      <Route path="/dashboard" element={
+        <ProtectedRoute>
+          <Dashboard />
+        </ProtectedRoute>
+      } />
+
+      <Route path="/food" element={
+        <ProtectedRoute>
+          <Food />
+        </ProtectedRoute>
+      } />
+
+      <Route path="/education" element={
+        <ProtectedRoute>
+          <Education />
+        </ProtectedRoute>
+      } />
+
+      <Route path="/health" element={
+        <ProtectedRoute>
+          <Health />
+        </ProtectedRoute>
+      } />
+
+      <Route path="/governance" element={
+        <ProtectedRoute>
+          <Governance />
+        </ProtectedRoute>
+      } />
 
     </Routes>
   );
